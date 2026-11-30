@@ -32,7 +32,8 @@
 
 .ver-clave { display: grid; place-items: center; padding: 4px; margin-right: -4px; border: 0; background: none; color: var(--texto-suave); border-radius: 6px; }
 .ver-clave:hover { color: var(--texto); }
-.ver-clave span[hidden] { display: none; }
+.ver-clave i { font-size: 15px; }
+.ver-clave [hidden] { display: none; }
 
 .login-opciones { min-height: 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 28px; font-size: 13px; line-height: 16px; }
 .recordar { display: inline-flex; align-items: center; gap: 8px; color: var(--texto-suave); cursor: pointer; }

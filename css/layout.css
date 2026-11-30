@@ -10,7 +10,7 @@
   position: sticky; top: 0; height: 100vh;
 }
 .marca { display: flex; align-items: center; gap: 10px; padding-left: 8px; }
-.marca-icono { width: 34px; height: 34px; border-radius: 8px; background: var(--verde); display: grid; place-items: center; color: #fff; }
+.marca-icono { width: 34px; height: 34px; border-radius: 8px; background: var(--verde); display: grid; place-items: center; color: #fff; font-size: 16px; }
 .marca-nombre { font-size: 18px; line-height: 22px; color: #fff; }
 
 .nav { display: flex; flex-direction: column; gap: 6px; }
@@ -22,6 +22,7 @@
 }
 .nav-item:hover { background: var(--sidebar-card); }
 .nav-item.activo { background: var(--verde); color: #fff; font-weight: 400; }
+.nav-item i { width: 18px; text-align: center; font-size: 15px; }
 
 .ayuda { margin-top: auto; padding: 14px; border-radius: 12px; background: var(--sidebar-card); display: flex; flex-direction: column; gap: 8px; }
 .ayuda strong { font-size: 12px; line-height: 15px; color: #fff; }
@@ -34,10 +35,10 @@
   display: flex; align-items: center; justify-content: space-between;
   background: var(--blanco); border-bottom: 1px solid var(--borde);
 }
-.menu-btn { display: none; background: none; border: 0; padding: 6px; margin-right: 8px; color: var(--texto); }
+.menu-btn { display: none; background: none; border: 0; padding: 6px; margin-right: 8px; color: var(--texto); font-size: 18px; }
 .seccion-actual { margin-right: auto; }
 .perfil { display: flex; align-items: center; gap: 10px; }
-.avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--verde-suave); }
+.avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--verde-suave); display: grid; place-items: center; color: var(--verde); font-size: 14px; }
 .perfil-info { display: flex; flex-direction: column; gap: 2px; }
 .perfil-nombre { line-height: 17px; }
 .perfil-rol { font-size: 12px; line-height: 15px; color: var(--texto-suave); }
@@ -45,6 +46,9 @@
   margin-left: 14px;
   height: 34px;
   padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   border: 1px solid var(--borde);
   border-radius: 8px;
   background: var(--blanco);

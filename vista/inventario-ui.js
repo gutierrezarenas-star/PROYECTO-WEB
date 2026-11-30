@@ -3,8 +3,12 @@ import { $, escapar, moneda } from './comun/utilidades.js';
 import { esStockBajo } from '../modelo/repositorio.js';
 
 // ---------- Tabla ----------
-function filaHTML(producto) {
+function filaHTML(producto, puedeEliminar) {
   const bajo = esStockBajo(producto);
+  const botonEliminar = puedeEliminar
+    ? `<button class="accion eliminar" type="button" data-id="${producto.id}" aria-label="Eliminar ${escapar(producto.nombre)}"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button>`
+    : '';
+
   return `
     <div class="fila fila-dato">
       <div class="miniatura" style="background-image:url('${escapar(producto.imagen)}')" role="img" aria-label="${escapar(producto.nombre)}"></div>
@@ -17,15 +21,15 @@ function filaHTML(producto) {
       <span>${producto.stock}</span>
       <span><span class="etiqueta-estado${bajo ? ' bajo' : ''}">${bajo ? 'Stock bajo' : 'Disponible'}</span></span>
       <div class="acciones">
-        <a class="accion editar" href="editar-producto.html?producto=${producto.id}" aria-label="Editar ${escapar(producto.nombre)}">✏️</a>
-        <button class="accion eliminar" type="button" data-id="${producto.id}" aria-label="Eliminar ${escapar(producto.nombre)}">🗑️</button>
+        <a class="accion editar" href="editar-producto.html?producto=${producto.id}" aria-label="Editar ${escapar(producto.nombre)}"><i class="fa-solid fa-pen" aria-hidden="true"></i></a>
+        ${botonEliminar}
       </div>
     </div>`;
 }
 
-export function renderTabla(productos, mensajeVacio) {
+export function renderTabla(productos, mensajeVacio, puedeEliminar = false) {
   $('filas').innerHTML = productos.length
-    ? productos.map(filaHTML).join('')
+    ? productos.map(producto => filaHTML(producto, puedeEliminar)).join('')
     : `<div class="tabla-vacia">${mensajeVacio}</div>`;
 }
 

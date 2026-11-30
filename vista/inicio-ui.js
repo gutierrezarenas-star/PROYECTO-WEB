@@ -24,7 +24,7 @@ export function renderIndicadores(indicadores) {
     <article class="tarjeta indicador${indicador.alerta ? ' alerta' : ''}">
       <div class="indicador-cabecera">
         <span>${indicador.etiqueta}</span>
-        <span class="indicador-icono">${indicador.emoji}</span>
+        <span class="indicador-icono"><i class="fa-solid ${indicador.icono}" aria-hidden="true"></i></span>
       </div>
       <div class="indicador-valor">${indicador.valor}</div>
       <div class="indicador-nota">${indicador.nota}</div>

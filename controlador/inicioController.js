@@ -12,10 +12,10 @@ const usuario = { nombre: 'Laura' };
 function construirIndicadores() {
   const resumen = resumenInventario();
   return [
-    { etiqueta: 'Total de productos',       valor: resumen.total,               nota: 'Registrados en el inventario', emoji: '📦' },
-    { etiqueta: 'Productos con poco stock', valor: resumen.stockBajo,           nota: 'Requieren atención',           emoji: '⚠️', alerta: resumen.stockBajo > 0 },
-    { etiqueta: 'Valor del inventario',     valor: moneda(resumen.valor),       nota: 'Precio por stock',             emoji: '💳' },
-    { etiqueta: 'Categorías',               valor: resumen.categorias,          nota: 'En uso',                       emoji: '🏷️' },
+    { etiqueta: 'Total de productos',       valor: resumen.total,               nota: 'Registrados en el inventario', icono: 'fa-boxes-stacked' },
+    { etiqueta: 'Productos con poco stock', valor: resumen.stockBajo,           nota: 'Requieren atención',           icono: 'fa-triangle-exclamation', alerta: resumen.stockBajo > 0 },
+    { etiqueta: 'Valor del inventario',     valor: moneda(resumen.valor),       nota: 'Precio por stock',             icono: 'fa-sack-dollar' },
+    { etiqueta: 'Categorías',               valor: resumen.categorias,          nota: 'En uso',                       icono: 'fa-tags' },
   ];
 }
 

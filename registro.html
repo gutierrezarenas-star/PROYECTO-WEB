@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
@@ -24,52 +25,52 @@
         <div class="login-campo" data-campo="nombre">
           <label for="nombre">Nombre completo</label>
           <div class="login-entrada">
-            <span class="icono" aria-hidden="true">👤</span>
+            <i class="fa-solid fa-user icono" aria-hidden="true"></i>
             <input id="nombre" name="nombre" type="text" placeholder="Tu nombre" autocomplete="name" aria-describedby="error-nombre">
           </div>
-          <p class="campo-error" id="error-nombre" hidden><span class="icono-sm" aria-hidden="true">⚠️</span><span></span></p>
+          <p class="campo-error" id="error-nombre" hidden><i class="fa-solid fa-triangle-exclamation icono-sm" aria-hidden="true"></i><span></span></p>
         </div>
 
         <div class="login-campo" data-campo="correo">
           <label for="correo">Correo electrónico</label>
           <div class="login-entrada">
-            <span class="icono" aria-hidden="true">📧</span>
+            <i class="fa-solid fa-envelope icono" aria-hidden="true"></i>
             <input id="correo" name="correo" type="email" placeholder="correo@tutienda.com" autocomplete="email" aria-describedby="error-correo">
           </div>
-          <p class="campo-error" id="error-correo" hidden><span class="icono-sm" aria-hidden="true">⚠️</span><span></span></p>
+          <p class="campo-error" id="error-correo" hidden><i class="fa-solid fa-triangle-exclamation icono-sm" aria-hidden="true"></i><span></span></p>
         </div>
 
         <div class="login-campo" data-campo="clave">
           <label for="clave">Contraseña</label>
           <div class="login-entrada">
-            <span class="icono" aria-hidden="true">🔒</span>
+            <i class="fa-solid fa-lock icono" aria-hidden="true"></i>
             <input id="clave" name="clave" type="password" placeholder="Mínimo 6 caracteres" autocomplete="new-password" aria-describedby="error-clave">
             <button class="ver-clave" id="verClave" type="button" aria-label="Mostrar contraseña" aria-pressed="false">
-              <span class="ojo-abierto" aria-hidden="true">👁️</span>
-              <span class="ojo-cerrado" hidden aria-hidden="true">🙈</span>
+              <i class="fa-solid fa-eye ojo-abierto" aria-hidden="true"></i>
+              <i class="fa-solid fa-eye-slash ojo-cerrado" hidden aria-hidden="true"></i>
             </button>
           </div>
-          <p class="campo-error" id="error-clave" hidden><span class="icono-sm" aria-hidden="true">⚠️</span><span></span></p>
+          <p class="campo-error" id="error-clave" hidden><i class="fa-solid fa-triangle-exclamation icono-sm" aria-hidden="true"></i><span></span></p>
         </div>
 
         <div class="login-campo" data-campo="confirmar">
           <label for="confirmar">Confirmar contraseña</label>
           <div class="login-entrada">
-            <span class="icono" aria-hidden="true">🔒</span>
+            <i class="fa-solid fa-lock icono" aria-hidden="true"></i>
             <input id="confirmar" name="confirmar" type="password" placeholder="Repite tu contraseña" autocomplete="new-password" aria-describedby="error-confirmar">
             <button class="ver-clave" id="verConfirmar" type="button" aria-label="Mostrar contraseña" aria-pressed="false">
-              <span class="ojo-abierto" aria-hidden="true">👁️</span>
-              <span class="ojo-cerrado" hidden aria-hidden="true">🙈</span>
+              <i class="fa-solid fa-eye ojo-abierto" aria-hidden="true"></i>
+              <i class="fa-solid fa-eye-slash ojo-cerrado" hidden aria-hidden="true"></i>
             </button>
           </div>
-          <p class="campo-error" id="error-confirmar" hidden><span class="icono-sm" aria-hidden="true">⚠️</span><span></span></p>
+          <p class="campo-error" id="error-confirmar" hidden><i class="fa-solid fa-triangle-exclamation icono-sm" aria-hidden="true"></i><span></span></p>
         </div>
 
         <p class="error-general" id="errorRegistro" role="alert" hidden></p>
 
         <div class="login-envio">
-          <button class="btn-login" type="submit">Crear cuenta<span class="icono-sm" aria-hidden="true">➡️</span></button>
-          <p class="login-seguro"><span class="icono-sm" aria-hidden="true">🛡️</span>Tus datos están seguros</p>
+          <button class="btn-login" type="submit">Crear cuenta<i class="fa-solid fa-user-plus icono-sm" aria-hidden="true"></i></button>
+          <p class="login-seguro"><i class="fa-solid fa-shield-halved icono-sm" aria-hidden="true"></i>Tus datos están seguros</p>
         </div>
       </form>
     </section>

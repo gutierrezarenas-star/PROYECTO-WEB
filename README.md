@@ -68,12 +68,19 @@ Ya está conectado:
 - Errores por campo mostrados debajo de cada input.
 - Páginas de la tienda protegidas: si no hay token, mandan al login.
 - El nombre y el rol del usuario se consultan con `/auth/perfil`.
+- El botón de eliminar producto solo se muestra cuando el usuario tiene rol
+  `admin`. La API también lo comprueba y responde `403` si un usuario normal
+  intenta borrar.
+- Los iconos usan **Font Awesome 6**, cargado por CDN.
 
 Pendiente para terminar el proyecto:
 
 - CRUD de productos contra la API (hoy el inventario todavía usa localStorage).
 - Enviar el token en las peticiones protegidas del CRUD.
-- Completar la colección de Postman con los endpoints de productos.
+
+> El control de “solo admin puede borrar” ya está aplicado en la API y en la
+> interfaz. Cuando el inventario pase a consumir la API, el `403` del back-end
+> será la última barrera de seguridad.
 
 ## Estructura
 

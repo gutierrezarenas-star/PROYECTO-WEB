@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
@@ -18,17 +19,17 @@
   <div class="dashboard">
     <aside class="sidebar" id="sidebar">
       <div class="marca">
-        <span class="marca-icono">🏪</span>
+        <span class="marca-icono"><i class="fa-solid fa-store" aria-hidden="true"></i></span>
         <span class="marca-nombre">StoreManager</span>
       </div>
 
       <nav class="nav" aria-label="Principal">
-        <a class="nav-item activo" href="index.html" aria-current="page">📊 Inicio</a>
-        <a class="nav-item" href="inventario.html">📦 Inventario</a>
-        <a class="nav-item" href="#">🏪 Tienda</a>
-        <a class="nav-item" href="#">🛒 Carrito</a>
-        <a class="nav-item" href="#">🧾 Ventas</a>
-        <a class="nav-item" href="#">⚙️ Configuración</a>
+        <a class="nav-item activo" href="index.html" aria-current="page"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i> Inicio</a>
+        <a class="nav-item" href="inventario.html"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i> Inventario</a>
+        <a class="nav-item" href="#"><i class="fa-solid fa-shop" aria-hidden="true"></i> Tienda</a>
+        <a class="nav-item" href="#"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> Carrito</a>
+        <a class="nav-item" href="#"><i class="fa-solid fa-receipt" aria-hidden="true"></i> Ventas</a>
+        <a class="nav-item" href="#"><i class="fa-solid fa-gear" aria-hidden="true"></i> Configuración</a>
       </nav>
 
       <div class="ayuda">
@@ -39,16 +40,16 @@
 
     <div class="workspace">
       <header class="topbar">
-        <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menú"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
         <span class="seccion-actual">Inicio</span>
         <div class="perfil">
-          <span class="avatar"></span>
+          <span class="avatar"><i class="fa-solid fa-user" aria-hidden="true"></i></span>
           <div class="perfil-info">
             <span class="perfil-nombre">Laura Gómez</span>
             <span class="perfil-rol">Administradora</span>
           </div>
         </div>
-        <button class="btn-cerrar-sesion" id="cerrarSesion" type="button">Cerrar sesión</button>
+        <button class="btn-cerrar-sesion" id="cerrarSesion" type="button"><i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i> Cerrar sesión</button>
       </header>
 
       <main class="contenido">
@@ -62,7 +63,7 @@
               <span class="fecha-etiqueta">Fecha actual</span>
               <span class="fecha-valor" id="fecha"></span>
             </div>
-            <span class="estado-general">Todo en orden</span>
+            <span class="estado-general"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Todo en orden</span>
           </div>
         </div>
 
@@ -72,14 +73,14 @@
           <div class="tarjeta panel">
             <div class="panel-cabecera">
               <h2 class="panel-titulo">Productos recientes</h2>
-              <a class="panel-accion" href="inventario.html">Ver inventario</a>
+              <a class="panel-accion" href="inventario.html">Ver inventario <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
             <div id="recientes"></div>
           </div>
           <div class="tarjeta panel">
             <div class="panel-cabecera">
               <h2 class="panel-titulo">Productos con stock bajo</h2>
-              <a class="panel-accion" href="inventario.html">Ver inventario</a>
+              <a class="panel-accion" href="inventario.html">Ver inventario <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
             <div id="stockBajo"></div>
           </div>

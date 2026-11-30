@@ -2,8 +2,17 @@
 import { borrarToken, haySesion, obtenerToken } from "../sesion.js";
 import { obtenerPerfil } from "../services/auth.service.js";
 
+// El perfil se consulta una sola vez y las demás páginas pueden esperar
+// esta promesa para conocer el rol real del usuario.
+let usuarioActual = null;
+let resolverPerfil;
+export const perfilListo = new Promise((resolver) => {
+  resolverPerfil = resolver;
+});
+
 if (!haySesion()) {
   borrarToken();
+  resolverPerfil(null);
   window.location.replace("login.html");
 } else {
   // El body empieza oculto con la clase "protegida" para que no se vea
@@ -21,6 +30,8 @@ if (!haySesion()) {
 async function actualizarPerfil() {
   try {
     const { usuario } = await obtenerPerfil(obtenerToken());
+    usuarioActual = usuario;
+    document.body.dataset.rol = usuario.rol;
 
     const nombre = document.querySelector(".perfil-nombre");
     const rol = document.querySelector(".perfil-rol");
@@ -34,5 +45,11 @@ async function actualizarPerfil() {
       window.location.replace("login.html");
     }
     // Si la API está apagada, la página sigue funcionando con los datos locales.
+  } finally {
+    resolverPerfil(usuarioActual);
   }
+}
+
+export function obtenerUsuarioActual() {
+  return usuarioActual;
 }

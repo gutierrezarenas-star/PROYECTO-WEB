@@ -3,6 +3,7 @@
 import { $ } from '../vista/comun/utilidades.js';
 import { cargarProductos, eliminarProducto } from '../modelo/repositorio.js';
 import { iniciarMenuMovil, iniciarConfirmar, mostrarConfirmar } from '../vista/componentes.js';
+import { perfilListo } from '../js/pages/sesion.page.js';
 import * as vista from '../vista/inventario-ui.js';
 
 iniciarMenuMovil();
@@ -11,6 +12,7 @@ iniciarConfirmar();
 const POR_PAGINA = 6;
 let productos = cargarProductos();
 let pagina = 1;
+let puedeEliminar = false;
 const filtro = { texto: '', categoria: '' };
 
 // ---------- Datos de la página ----------
@@ -45,7 +47,7 @@ function render() {
 
   vista.renderTabla(deLaPagina, productos.length
     ? 'No se encontraron productos.'
-    : 'Aún no hay productos. Usa "Agregar producto" para registrar el primero.');
+    : 'Aún no hay productos. Usa "Agregar producto" para registrar el primero.', puedeEliminar);
   vista.renderResumen(inicio, deLaPagina.length, total);
   vista.renderPaginacion(pagina, totalPaginas);
 }
@@ -64,7 +66,7 @@ $('paginas').addEventListener('click', evento => {
 // Eliminar con confirmación
 $('filas').addEventListener('click', evento => {
   const boton = evento.target.closest('.eliminar');
-  if (!boton) return;
+  if (!boton || !puedeEliminar) return;
   const id = Number(boton.dataset.id);
   mostrarConfirmar(() => {
     eliminarProducto(id);
@@ -76,3 +78,9 @@ $('filas').addEventListener('click', evento => {
 
 renderCategorias();
 render();
+
+// El botón de borrar solo se pinta cuando el perfil confirma rol admin.
+perfilListo.then(usuario => {
+  puedeEliminar = usuario?.rol === 'admin';
+  render();
+});
