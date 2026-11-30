@@ -131,7 +131,10 @@
 .campo-error .icono-sm { font-size: 12px; }
 .error-general { margin: 0; font-size: 13px; color: #C83E4D; }
 .error-general[hidden] { display: none; }
+.exito-general { margin: 0; font-size: 13px; color: var(--verde-oscuro); }
+.exito-general[hidden] { display: none; }
 .aviso-inventario { margin: 0 0 14px; padding: 10px 12px; border-radius: 8px; background: #FCEBEC; }
+.aviso-inventario.exito { background: var(--verde-suave); color: var(--verde-oscuro); }
 .form-acciones { display: flex; justify-content: flex-end; gap: 10px; }
 
 @media (max-width: 800px) {

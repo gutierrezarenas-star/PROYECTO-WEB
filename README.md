@@ -117,3 +117,5 @@ encendida y que `http://localhost:3001/productos` devuelva los mismos datos.
 - No se sube `node_modules/` ni el archivo `.env`.
 - Las claves de la base de datos y el secreto JWT viven en el back-end, nunca
   en el frontend.
+- Si después de actualizar archivos el navegador conserva el comportamiento
+  anterior, recarga con `Ctrl + F5` para borrar la caché de esa página.

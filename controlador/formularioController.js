@@ -12,7 +12,7 @@ import {
 } from '../js/services/productos.service.js';
 import { borrarToken } from '../js/sesion.js';
 import { iniciarMenuMovil, conectarImagen } from '../vista/componentes.js';
-import { mostrarError, llenarCategorias, leerDatos, formatearPrecio, pintarProducto, mostrarErrorGeneral, ocultarErrorGeneral } from '../vista/formulario-ui.js';
+import { mostrarError, llenarCategorias, leerDatos, formatearPrecio, pintarProducto, mostrarErrorGeneral, ocultarErrorGeneral, mostrarExitoGeneral, ocultarExitoGeneral } from '../vista/formulario-ui.js';
 
 iniciarMenuMovil();
 
@@ -53,9 +53,11 @@ conectarImagen({
 form.addEventListener('input', evento => {
   if (evento.target.name) mostrarError(evento.target.name, '');
   ocultarErrorGeneral();
+  ocultarExitoGeneral();
 });
 form.addEventListener('change', evento => {
   if (evento.target.name) mostrarError(evento.target.name, '');
+  ocultarExitoGeneral();
 });
 
 f.precio.addEventListener('blur', formatearPrecio);
@@ -96,10 +98,24 @@ async function guardar(campos) {
   ponerGuardando(true);
 
   try {
-    if (esEditar) await actualizarProducto(producto.id, campos);
-    else await crearProducto(campos);
+    if (esEditar) {
+      const guardado = await actualizarProducto(producto.id, campos);
 
-    window.location.href = 'inventario.html';
+      if (!guardado) {
+        mostrarErrorGeneral('No se pudo confirmar la actualización. Recarga la página e intenta de nuevo.');
+        return;
+      }
+
+      producto = guardado;
+      imagen = guardado.imagen || '';
+      pintarProducto(guardado);
+      ocultarErrorGeneral();
+      mostrarExitoGeneral('Producto actualizado correctamente.');
+      return;
+    }
+
+    await crearProducto(campos);
+    window.location.href = 'inventario.html?ok=creado';
   } catch (error) {
     if (error.estado === 401) {
       borrarToken();
@@ -129,6 +145,7 @@ form.addEventListener('submit', async evento => {
   CAMPOS.forEach(campo => mostrarError(campo, ''));
   mostrarError('imagen', '');
   ocultarErrorGeneral();
+  ocultarExitoGeneral();
 
   const datos = leerDatos();
   const errores = validarProducto(datos, producto ? producto.id : null, productos);
@@ -187,7 +204,7 @@ async function iniciar() {
   const id = Number(new URLSearchParams(location.search).get('producto'));
 
   if (!Number.isInteger(id) || id <= 0) {
-    window.location.replace('inventario.html');
+    mostrarErrorGeneral('No se indicó un producto válido. Vuelve al inventario.');
     return;
   }
 
@@ -207,7 +224,7 @@ async function iniciar() {
     }
 
     if (error.estado === 404) {
-      window.location.replace('inventario.html');
+      mostrarErrorGeneral('El producto ya no existe. Puede que se haya eliminado.');
       return;
     }
 

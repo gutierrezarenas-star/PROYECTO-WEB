@@ -33,10 +33,11 @@ function categoriasDisponibles() {
 }
 
 // ---------- Avisos ----------
-function mostrarAviso(mensaje) {
+function mostrarAviso(mensaje, tipo = 'error') {
   const aviso = $('aviso');
   if (!aviso) return;
   aviso.textContent = mensaje;
+  aviso.classList.toggle('exito', Boolean(mensaje) && tipo === 'exito');
   aviso.hidden = !mensaje;
 }
 
@@ -120,6 +121,9 @@ $('filas').addEventListener('click', evento => {
       await eliminarProducto(id);
       mostrarAviso('');
       await cargar();
+      if (!errorCarga) {
+        mostrarAviso('Producto eliminado correctamente.', 'exito');
+      }
     } catch (error) {
       if (error.estado === 401) {
         borrarToken();
@@ -137,9 +141,18 @@ $('filas').addEventListener('click', evento => {
   });
 });
 
+// Aviso de éxito cuando el formulario vuelve después de crear un producto.
+const parametros = new URLSearchParams(window.location.search);
+const resultado = parametros.get('ok');
+if (resultado) history.replaceState(null, '', window.location.pathname);
+
 renderCategorias();
 render();
-cargar();
+cargar().then(() => {
+  if (errorCarga) return;
+  if (resultado === 'creado') mostrarAviso('Producto creado correctamente.', 'exito');
+  if (resultado === 'actualizado') mostrarAviso('Producto actualizado correctamente.', 'exito');
+});
 
 // El botón de borrar solo se pinta cuando el perfil confirma rol admin.
 perfilListo.then(usuario => {

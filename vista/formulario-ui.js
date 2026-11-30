@@ -63,3 +63,15 @@ export function mostrarErrorGeneral(mensaje) {
 export function ocultarErrorGeneral() {
   $('errorGeneral').hidden = true;
 }
+
+export function mostrarExitoGeneral(mensaje) {
+  const caja = $('exitoGeneral');
+  if (!caja) return;
+  caja.textContent = mensaje;
+  caja.hidden = false;
+}
+
+export function ocultarExitoGeneral() {
+  const caja = $('exitoGeneral');
+  if (caja) caja.hidden = true;
+}
