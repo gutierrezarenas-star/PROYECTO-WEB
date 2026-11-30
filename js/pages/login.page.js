@@ -1,5 +1,5 @@
 // Página de login: maneja el DOM, los eventos y los errores por campo.
-import { iniciarSesion } from "../services/auth.service.js";
+import { iniciarSesion } from "../services/auth.service.js?v=20261130-2";
 import { guardarToken } from "../sesion.js";
 
 const form = document.getElementById("formLogin");
@@ -179,7 +179,7 @@ form.addEventListener("submit", async (evento) => {
     });
 
     guardarToken(respuesta.token, recordar.checked);
-    window.location.href = "index.html";
+    window.location.href = "index.html?v=20261130-2";
   } catch (error) {
     const camposMarcados = mostrarErroresDeLaApi(error.errores);
 

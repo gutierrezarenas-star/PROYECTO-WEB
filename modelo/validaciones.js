@@ -1,5 +1,5 @@
 // Reglas de negocio para validar los datos de un producto.
-import { existeCodigo } from './repositorio.js';
+import { existeCodigo } from './repositorio.js?v=20261130-2';
 
 // datos: { codigo, nombre, categoria, precio, cantidadTexto, cantidadInvalida }
 // productos: lista actual de la API, para avisar de códigos repetidos antes

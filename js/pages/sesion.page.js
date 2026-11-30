@@ -1,6 +1,6 @@
 // Protege las páginas de la tienda y conecta el botón de cerrar sesión.
 import { borrarToken, haySesion, obtenerToken } from "../sesion.js";
-import { obtenerPerfil } from "../services/auth.service.js";
+import { obtenerPerfil } from "../services/auth.service.js?v=20261130-2";
 
 // Versiones anteriores guardaban productos en localStorage; ahora los
 // productos vienen de la API y en el navegador sólo queda el token.
@@ -17,7 +17,7 @@ export const perfilListo = new Promise((resolver) => {
 if (!haySesion()) {
   borrarToken();
   resolverPerfil(null);
-  window.location.replace("login.html");
+  window.location.replace("login.html?v=20261130-2");
 } else {
   // El body empieza oculto con la clase "protegida" para que no se vea
   // la tienda ni un instante antes de comprobar la sesión.
@@ -25,7 +25,7 @@ if (!haySesion()) {
 
   document.getElementById("cerrarSesion")?.addEventListener("click", () => {
     borrarToken();
-    window.location.replace("login.html");
+    window.location.replace("login.html?v=20261130-2");
   });
 
   actualizarPerfil();
@@ -46,7 +46,7 @@ async function actualizarPerfil() {
     // Si el token ya no sirve, se cierra la sesión.
     if (error.estado === 401) {
       borrarToken();
-      window.location.replace("login.html");
+      window.location.replace("login.html?v=20261130-2");
     }
     // Si la API está apagada, la página muestra el error al cargar los datos.
   } finally {

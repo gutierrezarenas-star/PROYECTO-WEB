@@ -1,6 +1,6 @@
 // Vista del inventario: pinta categorías, tabla, resumen y paginación.
 import { $, escapar, moneda } from './comun/utilidades.js';
-import { esStockBajo } from '../modelo/repositorio.js';
+import { esStockBajo } from '../modelo/repositorio.js?v=20261130-2';
 
 // ---------- Tabla ----------
 function filaHTML(producto, puedeEliminar) {
@@ -21,7 +21,7 @@ function filaHTML(producto, puedeEliminar) {
       <span>${producto.stock}</span>
       <span><span class="etiqueta-estado${bajo ? ' bajo' : ''}">${bajo ? 'Stock bajo' : 'Disponible'}</span></span>
       <div class="acciones">
-        <a class="accion editar" href="editar-producto.html?producto=${producto.id}" aria-label="Editar ${escapar(producto.nombre)}"><i class="fa-solid fa-pen" aria-hidden="true"></i></a>
+        <a class="accion editar" href="editar-producto.html?producto=${producto.id}&v=20261130-2" aria-label="Editar ${escapar(producto.nombre)}"><i class="fa-solid fa-pen" aria-hidden="true"></i></a>
         ${botonEliminar}
       </div>
     </div>`;

@@ -1,6 +1,6 @@
 // Página de registro: valida el formulario, crea el usuario y lo deja
 // con la sesión iniciada para entrar directo a la tienda.
-import { iniciarSesion, registrarUsuario } from "../services/auth.service.js";
+import { iniciarSesion, registrarUsuario } from "../services/auth.service.js?v=20261130-2";
 import { guardarToken } from "../sesion.js";
 
 const form = document.getElementById("formRegistro");
@@ -186,11 +186,11 @@ form.addEventListener("submit", async (evento) => {
       });
 
       guardarToken(sesion.token, true);
-      window.location.href = "index.html";
+      window.location.href = "index.html?v=20261130-2";
     } catch {
       // La cuenta sí se creó; si el login automático falla, se manda al login.
       const email = encodeURIComponent(datos.email);
-      window.location.href = `login.html?registro=ok&email=${email}`;
+      window.location.href = `login.html?registro=ok&email=${email}&v=20261130-2`;
     }
   } catch (error) {
     const camposMarcados = mostrarErroresDeLaApi(error.errores);

@@ -1,7 +1,7 @@
 // Peticiones relacionadas con registro, login y perfil.
-import { solicitarAPI } from "./api.service.js";
+import { solicitarAPI } from "./api.service.js?v=20261130-2";
 
-export { ErrorAPI } from "./api.service.js";
+export { ErrorAPI } from "./api.service.js?v=20261130-2";
 
 export function iniciarSesion({ email, password }) {
   return solicitarAPI("/auth/login", {

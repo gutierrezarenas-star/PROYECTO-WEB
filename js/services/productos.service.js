@@ -1,6 +1,6 @@
 // Operaciones del CRUD de productos contra la API.
 // El token se añade automáticamente a las peticiones protegidas.
-import { solicitarAPI } from "./api.service.js";
+import { solicitarAPI } from "./api.service.js?v=20261130-2";
 import { obtenerToken } from "../sesion.js";
 
 function conToken() {

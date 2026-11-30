@@ -1,10 +1,10 @@
 // Controlador del inicio: pide los productos a la API y se los entrega a la vista.
-import { productosRecientes, productosConStockBajo, resumenInventario } from '../modelo/repositorio.js';
+import { productosRecientes, productosConStockBajo, resumenInventario } from '../modelo/repositorio.js?v=20261130-2';
 import { PRODUCTOS_RECIENTES } from '../modelo/datos.js';
 import { moneda } from '../vista/comun/utilidades.js';
 import { iniciarMenuMovil } from '../vista/componentes.js';
-import { perfilListo } from '../js/pages/sesion.page.js';
-import { listarProductos } from '../js/services/productos.service.js';
+import { perfilListo } from '../js/pages/sesion.page.js?v=20261130-2';
+import { listarProductos } from '../js/services/productos.service.js?v=20261130-2';
 import {
   renderEncabezado,
   renderIndicadores,
@@ -12,7 +12,7 @@ import {
   renderStockBajo,
   renderCargando,
   renderError,
-} from '../vista/inicio-ui.js';
+} from '../vista/inicio-ui.js?v=20261130-2';
 
 iniciarMenuMovil();
 

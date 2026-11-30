@@ -2,17 +2,17 @@
 // (el <body> trae data-modo="editar" cuando se edita).
 import { $, primeraMayuscula } from '../vista/comun/utilidades.js';
 import { CATEGORIAS } from '../modelo/datos.js';
-import { codigoSugerido } from '../modelo/repositorio.js';
-import { validarProducto } from '../modelo/validaciones.js';
+import { codigoSugerido } from '../modelo/repositorio.js?v=20261130-2';
+import { validarProducto } from '../modelo/validaciones.js?v=20261130-2';
 import {
   listarProductos,
   obtenerProducto,
   crearProducto,
   actualizarProducto,
-} from '../js/services/productos.service.js';
+} from '../js/services/productos.service.js?v=20261130-2';
 import { borrarToken } from '../js/sesion.js';
 import { iniciarMenuMovil, conectarImagen } from '../vista/componentes.js';
-import { mostrarError, llenarCategorias, leerDatos, formatearPrecio, pintarProducto, mostrarErrorGeneral, ocultarErrorGeneral, mostrarExitoGeneral, ocultarExitoGeneral } from '../vista/formulario-ui.js';
+import { mostrarError, llenarCategorias, leerDatos, formatearPrecio, pintarProducto, mostrarErrorGeneral, ocultarErrorGeneral, mostrarExitoGeneral, ocultarExitoGeneral } from '../vista/formulario-ui.js?v=20261130-2';
 
 iniciarMenuMovil();
 
@@ -111,15 +111,22 @@ async function guardar(campos) {
       pintarProducto(guardado);
       ocultarErrorGeneral();
       mostrarExitoGeneral('Producto actualizado correctamente.');
+
+      // Deja ver la confirmación y vuelve al inventario, que muestra el aviso
+      // de éxito. Así no hay que pulsar "Cancelar" para cerrar el formulario.
+      formularioListo = false;
+      window.setTimeout(() => {
+        window.location.replace('inventario.html?ok=actualizado&v=20261130-2');
+      }, 800);
       return;
     }
 
     await crearProducto(campos);
-    window.location.href = 'inventario.html?ok=creado';
+    window.location.href = 'inventario.html?ok=creado&v=20261130-2';
   } catch (error) {
     if (error.estado === 401) {
       borrarToken();
-      window.location.replace('login.html');
+      window.location.replace('login.html?v=20261130-2');
       return;
     }
 
@@ -219,7 +226,7 @@ async function iniciar() {
   } catch (error) {
     if (error.estado === 401) {
       borrarToken();
-      window.location.replace('login.html');
+      window.location.replace('login.html?v=20261130-2');
       return;
     }
 

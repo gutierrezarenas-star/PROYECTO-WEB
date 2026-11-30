@@ -13,7 +13,9 @@ Node.js, Express y MySQL.
 - Un servidor local para abrir los archivos (no sirve abrir el HTML con doble clic,
   porque los módulos de JavaScript y `fetch` necesitan `http://`).
 
-Puedes usar Python o la extensión Live Server de VS Code.
+Usa el servidor incluido (`servidor.js`) para evitar que el navegador guarde
+versiones viejas de los archivos. También puedes usar Python o Live Server,
+pero en ese caso tendrás que limpiar la caché cuando cambies el código.
 
 ## Cómo ejecutarlo
 
@@ -31,14 +33,30 @@ Puedes usar Python o la extensión Live Server de VS Code.
 
    ```bash
    cd PROYECTO-WEB
-   python -m http.server 5500
+   node servidor.js
+   ```
+
+   El servidor envía los archivos sin caché. Si el puerto `3000` está ocupado,
+   cierra el otro servidor o usa otro puerto:
+
+   ```powershell
+   $env:PORT=3002; node servidor.js
    ```
 
 3. Abre en el navegador:
 
    ```text
-   http://localhost:5500/login.html
+   http://localhost:3000/login.html
    ```
+
+   Si el navegador todavía tiene abierta una versión vieja del inventario,
+   abre una vez esta dirección para forzar los archivos nuevos:
+
+   ```text
+   http://localhost:3000/inventario.html?v=20261130-2
+   ```
+
+   Después de eso, los enlaces internos ya llevan la versión nueva.
 
 ## Usuario de prueba
 
@@ -75,6 +93,8 @@ Ya está conectado:
 - El inventario y el inicio leen los productos desde MySQL a través de la API.
 - El CRUD de productos está conectado: crear, editar y eliminar envían el token
   con `Authorization: Bearer ...`.
+- Al guardar una edición se muestra la confirmación y se vuelve automáticamente
+  al inventario, sin tener que pulsar "Cancelar".
 - En el navegador solo se guarda el token; los productos ya no se guardan en
   `localStorage`.
 
@@ -91,6 +111,7 @@ PROYECTO-WEB/
 ├── registro.html
 ├── agregar-producto.html
 ├── editar-producto.html
+├── servidor.js
 ├── css/
 ├── controlador/
 ├── modelo/
@@ -117,5 +138,7 @@ encendida y que `http://localhost:3001/productos` devuelva los mismos datos.
 - No se sube `node_modules/` ni el archivo `.env`.
 - Las claves de la base de datos y el secreto JWT viven en el back-end, nunca
   en el frontend.
-- Si después de actualizar archivos el navegador conserva el comportamiento
-  anterior, recarga con `Ctrl + F5` para borrar la caché de esa página.
+- Si actualizas el frontend, reinicia `node servidor.js` (`Ctrl + C` y vuelve a
+  ejecutarlo) para que no quede una pestaña con archivos viejos. El servidor ya
+  envía `Cache-Control: no-store`, así que un `Ctrl + F5` normal es suficiente
+  si usas otro servidor.

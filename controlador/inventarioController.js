@@ -1,11 +1,11 @@
 // Controlador del inventario: escucha los eventos de la página y
 // coordina el servicio de productos (API) con la vista.
 import { $ } from '../vista/comun/utilidades.js';
-import { listarProductos, eliminarProducto } from '../js/services/productos.service.js';
+import { listarProductos, eliminarProducto } from '../js/services/productos.service.js?v=20261130-2';
 import { borrarToken } from '../js/sesion.js';
 import { iniciarMenuMovil, iniciarConfirmar, mostrarConfirmar } from '../vista/componentes.js';
-import { perfilListo } from '../js/pages/sesion.page.js';
-import * as vista from '../vista/inventario-ui.js';
+import { perfilListo } from '../js/pages/sesion.page.js?v=20261130-2';
+import * as vista from '../vista/inventario-ui.js?v=20261130-2';
 
 iniciarMenuMovil();
 iniciarConfirmar();
@@ -88,7 +88,7 @@ async function cargar() {
   } catch (error) {
     if (error.estado === 401) {
       borrarToken();
-      window.location.replace('login.html');
+      window.location.replace('login.html?v=20261130-2');
       return;
     }
     errorCarga = error.message || 'No se pudieron cargar los productos.';
@@ -127,7 +127,7 @@ $('filas').addEventListener('click', evento => {
     } catch (error) {
       if (error.estado === 401) {
         borrarToken();
-        window.location.replace('login.html');
+        window.location.replace('login.html?v=20261130-2');
         return;
       }
 
@@ -144,7 +144,11 @@ $('filas').addEventListener('click', evento => {
 // Aviso de éxito cuando el formulario vuelve después de crear un producto.
 const parametros = new URLSearchParams(window.location.search);
 const resultado = parametros.get('ok');
-if (resultado) history.replaceState(null, '', window.location.pathname);
+if (resultado) {
+  parametros.delete('ok');
+  const resto = parametros.toString();
+  history.replaceState(null, '', window.location.pathname + (resto ? `?${resto}` : ''));
+}
 
 renderCategorias();
 render();
