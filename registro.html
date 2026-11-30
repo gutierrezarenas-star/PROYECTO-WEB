@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crear cuenta | StoreManager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body class="pagina-login pagina-registro">
+  <main class="login">
+    <section class="tarjeta login-tarjeta" aria-labelledby="tituloRegistro">
+      <header class="login-encabezado">
+        <h1 id="tituloRegistro">Crea tu cuenta</h1>
+        <p>Regístrate para empezar a gestionar tu tienda.</p>
+      </header>
+
+      <form class="login-form" id="formRegistro" novalidate>
+        <div class="login-campo" data-campo="nombre">
+          <label for="nombre">Nombre completo</label>
+          <div class="login-entrada">
+            <span class="icono" aria-hidden="true">👤</span>
+            <input id="nombre" name="nombre" type="text" placeholder="Tu nombre" autocomplete="name" aria-describedby="error-nombre">
+          </div>
+          <p class="campo-error" id="error-nombre" hidden><span class="icono-sm" aria-hidden="true">⚠️</span><span></span></p>
+        </div>
+
+        <div class="login-campo" data-campo="correo">
+          <label for="correo">Correo electrónico</label>
+          <div class="login-entrada">
+            <span class="icono" aria-hidden="true">📧</span>
+            <input id="correo" name="correo" type="email" placeholder="correo@tutienda.com" autocomplete="email" aria-describedby="error-correo">
+          </div>
+          <p class="campo-error" id="error-correo" hidden><span class="icono-sm" aria-hidden="true">⚠️</span><span></span></p>
+        </div>
+
+        <div class="login-campo" data-campo="clave">
+          <label for="clave">Contraseña</label>
+          <div class="login-entrada">
+            <span class="icono" aria-hidden="true">🔒</span>
+            <input id="clave" name="clave" type="password" placeholder="Mínimo 6 caracteres" autocomplete="new-password" aria-describedby="error-clave">
+            <button class="ver-clave" id="verClave" type="button" aria-label="Mostrar contraseña" aria-pressed="false">
+              <span class="ojo-abierto" aria-hidden="true">👁️</span>
+              <span class="ojo-cerrado" hidden aria-hidden="true">🙈</span>
+            </button>
+          </div>
+          <p class="campo-error" id="error-clave" hidden><span class="icono-sm" aria-hidden="true">⚠️</span><span></span></p>
+        </div>
+
+        <div class="login-campo" data-campo="confirmar">
+          <label for="confirmar">Confirmar contraseña</label>
+          <div class="login-entrada">
+            <span class="icono" aria-hidden="true">🔒</span>
+            <input id="confirmar" name="confirmar" type="password" placeholder="Repite tu contraseña" autocomplete="new-password" aria-describedby="error-confirmar">
+            <button class="ver-clave" id="verConfirmar" type="button" aria-label="Mostrar contraseña" aria-pressed="false">
+              <span class="ojo-abierto" aria-hidden="true">👁️</span>
+              <span class="ojo-cerrado" hidden aria-hidden="true">🙈</span>
+            </button>
+          </div>
+          <p class="campo-error" id="error-confirmar" hidden><span class="icono-sm" aria-hidden="true">⚠️</span><span></span></p>
+        </div>
+
+        <p class="error-general" id="errorRegistro" role="alert" hidden></p>
+
+        <div class="login-envio">
+          <button class="btn-login" type="submit">Crear cuenta<span class="icono-sm" aria-hidden="true">➡️</span></button>
+          <p class="login-seguro"><span class="icono-sm" aria-hidden="true">🛡️</span>Tus datos están seguros</p>
+        </div>
+      </form>
+    </section>
+
+    <p class="login-ayuda">¿Ya tienes cuenta? <a class="enlace" href="login.html">Inicia sesión</a></p>
+  </main>
+
+  <script type="module" src="js/pages/registro.page.js"></script>
+</body>
+</html>

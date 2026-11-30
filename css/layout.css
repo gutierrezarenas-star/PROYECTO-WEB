@@ -41,6 +41,19 @@
 .perfil-info { display: flex; flex-direction: column; gap: 2px; }
 .perfil-nombre { line-height: 17px; }
 .perfil-rol { font-size: 12px; line-height: 15px; color: var(--texto-suave); }
+.btn-cerrar-sesion {
+  margin-left: 14px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--blanco);
+  color: var(--texto-suave);
+  font-size: 12px;
+  font-weight: 500;
+  transition: background .15s, color .15s;
+}
+.btn-cerrar-sesion:hover { background: #F8FAF9; color: var(--texto); }
 
 .contenido {
   flex: 1; padding: 28px;

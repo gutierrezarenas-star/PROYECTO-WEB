@@ -20,6 +20,8 @@
         <p>Inicia sesión para continuar con la gestión de tu tienda.</p>
       </header>
 
+      <p class="mensaje-exito" id="mensajeLogin" role="status" hidden></p>
+
       <form class="login-form" id="formLogin" novalidate>
         <div class="login-campo" data-campo="correo">
           <label for="correo">Correo electrónico</label>
@@ -55,6 +57,7 @@
 
         <div class="login-envio">
           <button class="btn-login" type="submit">Iniciar sesión<span class="icono-sm" aria-hidden="true">➡️</span></button>
+          <a class="btn-login btn-login-secundario" href="registro.html">Crear cuenta</a>
           <p class="login-seguro"><span class="icono-sm" aria-hidden="true">🛡️</span>Acceso seguro a tu tienda</p>
         </div>
       </form>

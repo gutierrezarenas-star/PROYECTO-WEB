@@ -56,6 +56,7 @@ function limpiarErrores() {
   ocultarError("correo");
   ocultarError("clave");
   ocultarErrorGeneral();
+  ocultarMensajeExito();
 }
 
 function mostrarErrorGeneral(mensaje) {
@@ -66,6 +67,16 @@ function mostrarErrorGeneral(mensaje) {
 
 function ocultarErrorGeneral() {
   document.getElementById("errorLogin").hidden = true;
+}
+
+function mostrarMensajeExito(mensaje) {
+  const caja = document.getElementById("mensajeLogin");
+  caja.textContent = mensaje;
+  caja.hidden = false;
+}
+
+function ocultarMensajeExito() {
+  document.getElementById("mensajeLogin").hidden = true;
 }
 
 // Pinta el objeto { campo: mensaje } que manda la API.
@@ -136,7 +147,16 @@ form.addEventListener("input", (evento) => {
   if (evento.target.name === "correo") ocultarError("correo");
   if (evento.target.name === "clave") ocultarError("clave");
   ocultarErrorGeneral();
+  ocultarMensajeExito();
 });
+
+// Si venimos de crear una cuenta, dejamos el correo escrito y un aviso.
+const parametros = new URLSearchParams(window.location.search);
+if (parametros.get("registro") === "ok") {
+  const email = parametros.get("email");
+  if (email) correo.value = email;
+  mostrarMensajeExito("Tu cuenta se creó correctamente. Ahora inicia sesión.");
+}
 
 form.addEventListener("submit", async (evento) => {
   evento.preventDefault();

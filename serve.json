@@ -17,6 +17,11 @@
       "type": 302
     },
     {
+      "source": "/registro",
+      "destination": "/registro.html",
+      "type": 302
+    },
+    {
       "source": "/agregar-producto",
       "destination": "/agregar-producto.html",
       "type": 302

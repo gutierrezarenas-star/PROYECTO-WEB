@@ -62,16 +62,18 @@ Si cambias el puerto del back-end, cambia también esa constante.
 Ya está conectado:
 
 - Inicio de sesión contra la API.
+- Registro de usuarios desde la página.
+- Cierre de sesión con el botón “Cerrar sesión”.
 - Token JWT guardado con `js/sesion.js`.
 - Errores por campo mostrados debajo de cada input.
-- Redirección al inicio después de iniciar sesión.
+- Páginas de la tienda protegidas: si no hay token, mandan al login.
+- El nombre y el rol del usuario se consultan con `/auth/perfil`.
 
 Pendiente para terminar el proyecto:
 
-- Formulario de registro en la página.
-- Cerrar sesión y proteger las páginas.
 - CRUD de productos contra la API (hoy el inventario todavía usa localStorage).
-- Enviar el token en las peticiones protegidas.
+- Enviar el token en las peticiones protegidas del CRUD.
+- Completar la colección de Postman con los endpoints de productos.
 
 ## Estructura
 
@@ -80,6 +82,7 @@ PROYECTO-WEB/
 ├── index.html
 ├── inventario.html
 ├── login.html
+├── registro.html
 ├── agregar-producto.html
 ├── editar-producto.html
 ├── css/
@@ -90,7 +93,9 @@ PROYECTO-WEB/
     ├── config.js
     ├── sesion.js
     ├── pages/
-    │   └── login.page.js
+    │   ├── login.page.js
+    │   ├── registro.page.js
+    │   └── sesion.page.js
     └── services/
         └── auth.service.js
 ```

@@ -7,6 +7,8 @@ body {
   color: var(--texto);
   background: var(--fondo);
 }
+/* Evita que una página protegida se vea antes de comprobar el token. */
+body.protegida { visibility: hidden; }
 h1, h2, p { margin: 0; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; cursor: pointer; }

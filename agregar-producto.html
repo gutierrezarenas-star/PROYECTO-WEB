@@ -11,8 +11,9 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
+  <script type="module" src="js/pages/sesion.page.js"></script>
 </head>
-<body data-modo="agregar">
+<body class="protegida" data-modo="agregar">
   <div class="dashboard">
     <aside class="sidebar" id="sidebar">
       <div class="marca">
@@ -45,7 +46,8 @@
             <span class="perfil-nombre">Laura Gómez</span>
             <span class="perfil-rol">Administradora</span>
           </div>
-          </div>
+        </div>
+        <button class="btn-cerrar-sesion" id="cerrarSesion" type="button">Cerrar sesión</button>
       </header>
 
       <main class="contenido">
