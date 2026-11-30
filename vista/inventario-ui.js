@@ -30,7 +30,7 @@ function filaHTML(producto, puedeEliminar) {
 export function renderTabla(productos, mensajeVacio, puedeEliminar = false) {
   $('filas').innerHTML = productos.length
     ? productos.map(producto => filaHTML(producto, puedeEliminar)).join('')
-    : `<div class="tabla-vacia">${mensajeVacio}</div>`;
+    : `<div class="tabla-vacia">${escapar(mensajeVacio)}</div>`;
 }
 
 // ---------- Filtro de categorías ----------
@@ -42,12 +42,22 @@ export function renderCategorias(categorias, seleccionada) {
 
 // ---------- Resumen y paginación ----------
 export function renderResumen(inicio, cantidad, total) {
+  if (total === null) {
+    $('resumen').textContent = 'Cargando...';
+    return;
+  }
+
   $('resumen').textContent = total
     ? `Mostrando ${inicio + 1}–${inicio + cantidad} de ${total} productos`
     : 'Sin resultados';
 }
 
 export function renderPaginacion(pagina, totalPaginas) {
+  if (totalPaginas <= 0) {
+    $('paginas').innerHTML = '';
+    return;
+  }
+
   let marcado = `<button class="btn-pag" type="button" data-pagina="${pagina - 1}" ${pagina === 1 ? 'disabled' : ''}>Anterior</button>`;
   for (let indicador = 1; indicador <= totalPaginas; indicador++) {
     marcado += `<button class="btn-pag${indicador === pagina ? ' activo' : ''}" type="button" data-pagina="${indicador}">${indicador}</button>`;

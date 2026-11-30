@@ -72,15 +72,14 @@ Ya está conectado:
   `admin`. La API también lo comprueba y responde `403` si un usuario normal
   intenta borrar.
 - Los iconos usan **Font Awesome 6**, cargado por CDN.
+- El inventario y el inicio leen los productos desde MySQL a través de la API.
+- El CRUD de productos está conectado: crear, editar y eliminar envían el token
+  con `Authorization: Bearer ...`.
+- En el navegador solo se guarda el token; los productos ya no se guardan en
+  `localStorage`.
 
-Pendiente para terminar el proyecto:
-
-- CRUD de productos contra la API (hoy el inventario todavía usa localStorage).
-- Enviar el token en las peticiones protegidas del CRUD.
-
-> El control de “solo admin puede borrar” ya está aplicado en la API y en la
-> interfaz. Cuando el inventario pase a consumir la API, el `403` del back-end
-> será la última barrera de seguridad.
+> Las secciones Tienda, Carrito, Ventas y Configuración siguen siendo enlaces
+> visuales; el alcance del proyecto es autenticación y gestión de inventario.
 
 ## Estructura
 
@@ -104,8 +103,14 @@ PROYECTO-WEB/
     │   ├── registro.page.js
     │   └── sesion.page.js
     └── services/
-        └── auth.service.js
+        ├── api.service.js
+        ├── auth.service.js
+        └── productos.service.js
 ```
+
+La API debe apuntar a la base correcta en `PROYECTO-API/.env` (`DB_NAME`). Si
+los productos aparecen en MySQL pero no en la página, revisa que la API esté
+encendida y que `http://localhost:3001/productos` devuelva los mismos datos.
 
 ## Notas
 

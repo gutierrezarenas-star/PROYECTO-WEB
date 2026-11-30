@@ -1,7 +1,8 @@
 // Controlador del inventario: escucha los eventos de la página y
-// coordina al modelo (datos) con la vista (pintado).
+// coordina el servicio de productos (API) con la vista.
 import { $ } from '../vista/comun/utilidades.js';
-import { cargarProductos, eliminarProducto } from '../modelo/repositorio.js';
+import { listarProductos, eliminarProducto } from '../js/services/productos.service.js';
+import { borrarToken } from '../js/sesion.js';
 import { iniciarMenuMovil, iniciarConfirmar, mostrarConfirmar } from '../vista/componentes.js';
 import { perfilListo } from '../js/pages/sesion.page.js';
 import * as vista from '../vista/inventario-ui.js';
@@ -10,9 +11,11 @@ iniciarMenuMovil();
 iniciarConfirmar();
 
 const POR_PAGINA = 6;
-let productos = cargarProductos();
+let productos = [];
 let pagina = 1;
 let puedeEliminar = false;
+let cargando = true;
+let errorCarga = '';
 const filtro = { texto: '', categoria: '' };
 
 // ---------- Datos de la página ----------
@@ -29,6 +32,14 @@ function categoriasDisponibles() {
     .sort((a, b) => a.localeCompare(b, 'es'));
 }
 
+// ---------- Avisos ----------
+function mostrarAviso(mensaje) {
+  const aviso = $('aviso');
+  if (!aviso) return;
+  aviso.textContent = mensaje;
+  aviso.hidden = !mensaje;
+}
+
 // ---------- Pintado ----------
 function renderCategorias() {
   const categorias = categoriasDisponibles();
@@ -37,6 +48,20 @@ function renderCategorias() {
 }
 
 function render() {
+  if (cargando) {
+    vista.renderTabla([], 'Cargando productos...', false);
+    vista.renderResumen(0, 0, null);
+    vista.renderPaginacion(0, 0);
+    return;
+  }
+
+  if (errorCarga) {
+    vista.renderTabla([], errorCarga, false);
+    vista.renderResumen(0, 0, 0);
+    vista.renderPaginacion(0, 0);
+    return;
+  }
+
   const lista = filtrados();
   const total = lista.length;
   const totalPaginas = Math.max(1, Math.ceil(total / POR_PAGINA));
@@ -52,6 +77,27 @@ function render() {
   vista.renderPaginacion(pagina, totalPaginas);
 }
 
+async function cargar() {
+  cargando = true;
+  errorCarga = '';
+  render();
+
+  try {
+    productos = await listarProductos();
+  } catch (error) {
+    if (error.estado === 401) {
+      borrarToken();
+      window.location.replace('login.html');
+      return;
+    }
+    errorCarga = error.message || 'No se pudieron cargar los productos.';
+  } finally {
+    cargando = false;
+    renderCategorias();
+    render();
+  }
+}
+
 // ---------- Eventos ----------
 $('buscador').addEventListener('input', evento => { filtro.texto = evento.target.value; pagina = 1; render(); });
 $('categoria').addEventListener('change', evento => { filtro.categoria = evento.target.value; pagina = 1; render(); });
@@ -63,21 +109,37 @@ $('paginas').addEventListener('click', evento => {
   render();
 });
 
-// Eliminar con confirmación
+// Eliminar con confirmación. La API comprueba de nuevo que sea admin.
 $('filas').addEventListener('click', evento => {
   const boton = evento.target.closest('.eliminar');
   if (!boton || !puedeEliminar) return;
   const id = Number(boton.dataset.id);
-  mostrarConfirmar(() => {
-    eliminarProducto(id);
-    productos = cargarProductos();
-    renderCategorias();
-    render();
+
+  mostrarConfirmar(async () => {
+    try {
+      await eliminarProducto(id);
+      mostrarAviso('');
+      await cargar();
+    } catch (error) {
+      if (error.estado === 401) {
+        borrarToken();
+        window.location.replace('login.html');
+        return;
+      }
+
+      if (error.estado === 403) puedeEliminar = false;
+
+      mostrarAviso(error.message || 'No se pudo eliminar el producto.');
+      render();
+
+      if (error.estado === 404) await cargar();
+    }
   });
 });
 
 renderCategorias();
 render();
+cargar();
 
 // El botón de borrar solo se pinta cuando el perfil confirma rol admin.
 perfilListo.then(usuario => {

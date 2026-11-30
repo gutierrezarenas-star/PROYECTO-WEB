@@ -2,6 +2,10 @@
 import { borrarToken, haySesion, obtenerToken } from "../sesion.js";
 import { obtenerPerfil } from "../services/auth.service.js";
 
+// Versiones anteriores guardaban productos en localStorage; ahora los
+// productos vienen de la API y en el navegador sólo queda el token.
+localStorage.removeItem("storemanager.productos");
+
 // El perfil se consulta una sola vez y las demás páginas pueden esperar
 // esta promesa para conocer el rol real del usuario.
 let usuarioActual = null;
@@ -44,7 +48,7 @@ async function actualizarPerfil() {
       borrarToken();
       window.location.replace("login.html");
     }
-    // Si la API está apagada, la página sigue funcionando con los datos locales.
+    // Si la API está apagada, la página muestra el error al cargar los datos.
   } finally {
     resolverPerfil(usuarioActual);
   }

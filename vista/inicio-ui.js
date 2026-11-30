@@ -14,7 +14,8 @@ function fechaLarga(ahora) {
 
 export function renderEncabezado(usuario) {
   const ahora = new Date();
-  $('saludo').textContent = `¡${saludoSegunHora(ahora.getHours())}, ${usuario.nombre}!`;
+  const nombre = usuario?.nombre?.trim() || 'Usuario';
+  $('saludo').textContent = `¡${saludoSegunHora(ahora.getHours())}, ${nombre}!`;
   $('subtitulo').textContent = `Aquí tienes el resumen de tu tienda para hoy, ${fechaCorta(ahora)}.`;
   $('fecha').textContent = fechaLarga(ahora);
 }
@@ -49,7 +50,18 @@ function filaProducto(producto) {
 function renderLista(idContenedor, productos, mensajeVacio) {
   $(idContenedor).innerHTML = productos.length
     ? productos.map(filaProducto).join('')
-    : `<div class="tabla-vacia">${mensajeVacio}</div>`;
+    : `<div class="tabla-vacia">${escapar(mensajeVacio)}</div>`;
+}
+
+export function renderCargando() {
+  $('recientes').innerHTML = '<div class="tabla-vacia">Cargando productos...</div>';
+  $('stockBajo').innerHTML = '<div class="tabla-vacia">Cargando productos...</div>';
+}
+
+export function renderError(mensaje) {
+  const aviso = `<div class="tabla-vacia">${escapar(mensaje)}</div>`;
+  $('recientes').innerHTML = aviso;
+  $('stockBajo').innerHTML = aviso;
 }
 
 export function renderRecientes(productos) {
